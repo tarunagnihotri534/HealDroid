@@ -64,7 +64,7 @@ jobs:
       - name: Install portable JADX
         run: |
           chmod +x setup_jadx.sh
-          ./setup_jadx.sh
+          ./setup_jadx.sh || ./tools/jadx/bin/jadx --version
 
       - name: Run pytest suite
         env:
