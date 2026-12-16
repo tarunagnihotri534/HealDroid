@@ -1,0 +1,46 @@
+name: New Detector Proposal
+description: Propose a new Android APK security rule or vulnerability detector
+title: "[Detector]: "
+labels: ["new-detector", "needs-triage"]
+body:
+  - type: input
+    id: vuln_class
+    attributes:
+      label: Vulnerability Class
+      description: e.g., Insecure PendingIntent, Exported ContentProvider Path Traversal, Weak TLS Protocol
+    validations:
+      required: true
+  - type: input
+    id: cwe_masvs
+    attributes:
+      label: CWE & OWASP MASVS / Mobile Top 10 Mapping
+      description: Provide the CWE ID and OWASP MASVS / Mobile Top 10 category.
+      placeholder: "e.g., CWE-927 / MASVS-PLATFORM-1 / M1: Improper Platform Usage"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Proposed Severity
+      options:
+        - critical
+        - high
+        - medium
+        - low
+    validations:
+      required: true
+  - type: textarea
+    id: vulnerable_example
+    attributes:
+      label: Example Vulnerable Code or Manifest
+      description: Provide a minimal synthetic Java/Kotlin/XML snippet demonstrating the vulnerability.
+      render: java
+    validations:
+      required: true
+  - type: textarea
+    id: expected_detection
+    attributes:
+      label: Expected Detection & False-Positive Notes
+      description: What should be flagged, what safe patterns should NOT be flagged (true negatives), and what remediation snippet should be shown?
+    validations:
+      required: true
