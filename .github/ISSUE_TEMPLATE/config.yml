@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report (Private)
+    url: https://github.com/tarunagnihotri534/HealDroid/security/advisories/new
+    about: Privately report a security vulnerability in HealDroid (see SECURITY.md). Do not open public issues for vulnerabilities.
+  - name: Security Policy (SECURITY.md)
+    url: https://github.com/tarunagnihotri534/HealDroid/blob/main/SECURITY.md
+    about: Read our vulnerability disclosure policy and response expectations.

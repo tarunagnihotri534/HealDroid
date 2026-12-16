@@ -17,3 +17,22 @@ backend/tests/tmp_test_*/
 *.tsbuildinfo
 *.dmp
 decompiled/
+jadx_out/
+*_decompiled/
+build/
+.venv/
+venv/
+*.egg-info/
+
+# Android binaries & signing keystores (do not commit new APKs or keys)
+*.apk
+!backend/tests/fixtures/*.apk
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Environment & secret files
+.env
+.env.*
+!.env.example

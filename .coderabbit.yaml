@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: "en-US"
+
+reviews:
+  profile: "assertive"
+  auto_approvals:
+    enabled: false
+    allow_author_approval: false
+  high_level_summary: true
+  high_level_summary_in_walkthrough: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  sequence_diagrams: true
+  related_issues: true
+  review_status: true
+  commit_status: true
+  fail_commit_status: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    base_branches:
+      - "main"
+  path_filters:
+    - "!package-lock.json"
+    - "!**/node_modules/**"
+    - "!dist/**"
+    - "!.next/**"
+    - "!out/**"
+    - "!tools/**"
+    - "!decompiled/**"
+    - "!storage/**"
+    - "!**/__pycache__/**"
+    - "!backend/tests/fixtures/*.apk"
+    - "!public/*.apk"
+    - "!*.apk"
+  path_instructions:
+    - path: "backend/app/rules/**"
+      instructions: |
+        Verify that any new or modified security detector includes:
+        1. Accurate CWE / OWASP MASVS / OWASP Mobile Top 10 mapping and severity.
+        2. Actionable, secure remediation code snippets.
+        3. Corresponding unit tests covering true positive, true negative, and edge cases.
+        4. No hardcoded real credentials or secrets; use obviously synthetic test values only.
+        5. Safe regex patterns free from catastrophic backtracking (ReDoS).
+    - path: "src/lib/analyzer/**"
+      instructions: |
+        Check analyzer changes for consistency with backend/app/rules/, performance, soundness,
+        ReDoS-safe regexes, and safe handling of untrusted APK/XML/DEX inputs.
+    - path: "backend/app/**"
+      instructions: |
+        Scrutinize APK ingestion, manifest parsing, and JADX subprocess handling for command/argument
+        injection, Zip Slip / path traversal, zip bomb resource exhaustion, and proper temp cleanup.
+    - path: "backend/tests/**"
+      instructions: |
+        Ensure detectors are tested for true positives, true negatives, and edge cases.
+        Flag any newly committed real-world APKs, proprietary binaries, or malware samples.
+    - path: "**/*.md"
+      instructions: |
+        Ensure documentation stays accurate and matches actual CLI commands, file paths, and workflows.
+    - path: "**/*"
+      instructions: |
+        Flag any committed .apk binaries, keystores (.jks, .keystore, .p12, .pfx), .env files, or secrets.
+
+issue_enrichment:
+  auto_enrich:
+    enabled: true
+  labeling:
+    auto_apply_labels: false
+    labeling_instructions:
+      - label: "bug"
+        instructions: "Bug reports or unexpected errors in the analyzer, backend, or web UI."
+      - label: "enhancement"
+        instructions: "Feature requests or UX/API improvements."
+      - label: "new-detector"
+        instructions: "Proposals or implementations for new Android APK security rules or detectors."
+      - label: "documentation"
+        instructions: "Improvements or fixes to README, CONTRIBUTING, or other docs."
+      - label: "security"
+        instructions: "Security hardening, sandboxing, or vulnerability-related improvements."
+
+knowledge_base:
+  issues:
+    scope: "local"

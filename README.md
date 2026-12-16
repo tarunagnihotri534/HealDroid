@@ -15,6 +15,7 @@
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
   <a href="https://owasp.org/www-project-mobile-top-10/"><img src="https://img.shields.io/badge/OWASP-Mobile%20Top%2010-orange?style=flat-square" alt="OWASP" /></a>
   <a href="HealDroid-v1.0.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-teal?style=flat-square&logo=android&logoColor=white" alt="Download APK" /></a>
+  <a href="https://github.com/tarunagnihotri534/HealDroid/actions/workflows/ci.yml"><img src="https://github.com/tarunagnihotri534/HealDroid/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
 </p>
 
@@ -37,6 +38,7 @@
   - [4. Test APK Generation](#4-generate-vulnerable-test-apk-fixtures)
 - [Verification & Automated Test Suite](#-verification--automated-test-suite)
 - [Project Structure](#-project-structure)
+- [Contributing](#-contributing)
 - [Responsible Disclosure & Ethical Usage](#-responsible-disclosure--ethical-usage)
 - [License](#-license)
 
@@ -364,6 +366,16 @@ HEALDROID/
 ├── package.json                       # Frontend dependencies & build scripts
 └── vite.config.ts                     # Vite build configuration
 ```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome via **fork → branch → pull request**!
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, test commands, detector authoring guidelines, and PR expectations.
+- Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+- To report a security vulnerability in HealDroid itself, see [SECURITY.md](SECURITY.md) — **do not open a public issue**.
 
 ---
 
