@@ -809,11 +809,23 @@ async function getSha256(blob: Blob): Promise<string> {
   }
 }
 
+function getConfiguredApiUrl(): string | null {
+  const nextEnvUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (nextEnvUrl && typeof nextEnvUrl === "string" && nextEnvUrl.trim()) {
+    return nextEnvUrl.trim().replace(/\/+$/, "");
+  }
+  const viteEnvUrl = (import.meta as any).env?.VITE_API_URL;
+  if (viteEnvUrl && typeof viteEnvUrl === "string" && viteEnvUrl.trim()) {
+    return viteEnvUrl.trim().replace(/\/+$/, "");
+  }
+  return null;
+}
+
 function getBackendBaseUrls(): string[] {
   const urls: string[] = [];
-  const envUrl = (import.meta as any).env?.VITE_API_URL;
-  if (envUrl && typeof envUrl === "string" && envUrl.trim()) {
-    urls.push(envUrl.trim().replace(/\/+$/, ""));
+  const configuredUrl = getConfiguredApiUrl();
+  if (configuredUrl) {
+    urls.push(configuredUrl);
   }
   if (typeof window !== "undefined" && window.location) {
     const host = window.location.hostname;
@@ -828,8 +840,14 @@ function getBackendBaseUrls(): string[] {
 
 async function apiFetch(endpoint: string, options?: RequestInit): Promise<Response> {
   const cleanEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+  const configuredUrl = getConfiguredApiUrl();
 
-  // 1. Try relative endpoint first (works via Vite proxy)
+  // 1. If an external backend URL is configured (e.g. Render URL on Vercel), call it directly
+  if (configuredUrl) {
+    return fetch(`${configuredUrl}${cleanEndpoint}`, options);
+  }
+
+  // 2. Otherwise try relative endpoint first (works for local Next.js or single-host Render)
   try {
     const res = await fetch(cleanEndpoint, options);
     // If the frontend static server returned 404 or 405 (Method Not Allowed), it didn't proxy the API request
@@ -840,7 +858,7 @@ async function apiFetch(endpoint: string, options?: RequestInit): Promise<Respon
     // Relative request failed (network error, socket closed, etc.)
   }
 
-  // 2. Direct fallback to FastAPI backend on port 8000 (LAN IP or 127.0.0.1)
+  // 3. Direct fallback to FastAPI backend on port 8000 (LAN IP or 127.0.0.1)
   const candidateUrls = getBackendBaseUrls();
   let lastError: any = null;
 
